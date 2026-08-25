@@ -1,0 +1,55 @@
+model:
+  default: stealth/ox-alpha
+  provider: openrouter
+  max_tokens: 4096
+_config_version: 37
+compression:
+  enabled: true
+  threshold: 0.35
+  threshold_tokens: 16000
+  target_ratio: 0.15
+  protect_last_n: 6
+  max_attempts: 1
+  in_place: true
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+  provider: openviking
+terminal:
+  backend: local
+  cwd: /Users/limbohunt/Documents/Rad-CMS/Rad
+toolsets:
+- kanban
+- file
+platform_toolsets:
+  cli:
+  - kanban
+  - file
+agent:
+  max_turns: 500
+  disabled_toolsets:
+  - code
+  - code_execution
+  - web
+plugins:
+  enabled:
+  - rad-workflow
+approvals:
+  deny:
+  - '*git*'
+  - '*docker*'
+  - '*cron*'
+  - '*worktree*'
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: true
+  hard_stop_after:
+    exact_failure: 3
+    same_tool_failure: 5
+    idempotent_no_progress: 2
+onboarding:
+  seen:
+    tool_progress_prompt: true
+kanban:
+  dispatch_in_gateway: false
+  review_dispatch: false

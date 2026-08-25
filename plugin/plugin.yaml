@@ -1,0 +1,3 @@
+name: rad-workflow
+version: "2.3.2"
+description: Deterministic, human-gated RAD Kanban workflow transitions.
